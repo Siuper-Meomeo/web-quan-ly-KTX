@@ -1,0 +1,43 @@
+:root {
+  --main-color: linear-gradient(180deg, #db7d9c, #893168);
+  --text-color: #d45a83;
+}
+
+.navbar {
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: var(--main-color) !important;
+}
+
+.userIcon {
+  width: 20px;
+  height: 20px; 
+  border-radius: 50%;
+}
+
+.hero {
+  background: url('https://navigates.vn/wp-content/uploads/2023/04/co-so-vat-chat-hoc-vien-cong-nghe-buu-chinh-vien-thong-1.jpg') no-repeat center center;
+  background-size: cover;
+  height: 720px;
+  color: var(--main-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+

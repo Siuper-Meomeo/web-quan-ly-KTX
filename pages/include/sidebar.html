@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Chủ - Quản Lý Ký Túc Xá</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+  </style>
+</head>
+
+<body>
+  <!-- Thêm Bootstrap Icons nếu chưa có -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+  <!-- Sidebar -->
+  <div class="d-flex flex-column text-white p-3 vh-100 position-fixed shadow" style="width: 220px; background: var(--main-color);">
+
+    <!-- Logo và tiêu đề -->
+    <div class="text-center mb-4">
+      <!-- Nếu có logo -->
+      <!-- <img src="/assets/logo.png" class="img-fluid mb-2" style="height: 40px;" alt="Logo"> -->
+      <h3 class="text-uppercase fw-bold mb-0">Quản lý<br>ký túc xá</h3>
+    </div>
+
+    <hr class="text-white">
+
+    <!-- Quản lý phòng ở -->
+    <div class="mb-3">
+      <h6 class="text-uppercase small fw-bold">Quản lý phòng ở</h6>
+      <a href="/pages/main/room.html" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-door-open me-2"></i>Danh sách phòng
+      </a>
+      <a href="#" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-plus-square me-2"></i>Thêm phòng
+      </a>
+    </div>
+
+    <hr class="text-white">
+
+    <!-- Quản lý sinh viên -->
+    <div class="mb-3">
+      <h6 class="text-uppercase small fw-bold">Quản lý sinh viên</h6>
+      <a href="/pages/main/student.html" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-people me-2"></i>Danh sách sinh viên
+      </a>
+      <a href="#" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-person-plus me-2"></i>Thêm sinh viên
+      </a>
+      <a href="#" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-arrow-left-right me-2"></i>Chuyển phòng
+      </a>
+      <a href="#" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-bag-check me-2"></i>Đăng ký dịch vụ
+      </a>
+    </div>
+
+    <hr class="text-white">
+
+    <!-- Báo cáo thống kê -->
+    <div>
+      <h6 class="text-uppercase small fw-bold">Báo cáo thống kê</h6>
+      <a href="#" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-bar-chart-line me-2"></i>Thống kê phòng
+      </a>
+      <a href="#" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-graph-up-arrow me-2"></i>Thống kê sinh viên
+      </a>
+      <a href="#" class="text-white d-block px-3 py-2 text-decoration-none rounded hover-bg">
+        <i class="bi bi-receipt me-2"></i>Thống kê hóa đơn
+      </a>
+    </div>
+
+  </div>
+</body>
+
+</html>

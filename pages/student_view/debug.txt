@@ -1,0 +1,65 @@
+ <!-- Modal thông báo dành riêng sinh viên -->
+  <div class="modal fade" id="notificationModal" tabindex="-1" aria-labelledby="notificationModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title" id="notificationModalLabel">Thông báo của bạn</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+<?php
+if (isset($_SESSION['user_id']) && $_SESSION['role'] === 'student') {
+  $student_id = $_SESSION['user_id'];
+  $currentMonth = date('n');
+  $currentYear = date('Y');
+
+  // Truy vấn tính tổng điểm của sinh viên trong tháng
+  $stmtScore = $conn->prepare("
+    COALESCE(SUM(ss.point_value), 0) AS total_score
+    FROM student_score 
+    WHERE student_id = ? 
+      AND MONTH(created_at) = ? 
+
+  ");
+  $stmtScore->bind_param("iii", $student_id, $currentMonth);
+  $stmtScore->execute();
+  $resultScore = $stmtScore->get_result();
+  $scoreRow = $resultScore->fetch_assoc();
+
+  $totalScore = $scoreRow && $scoreRow['total_score'] !== null ? $scoreRow['total_score'] : 0;
+  $convertedScore = $totalScore; // Tạm thời dùng nguyên giá trị, có thể đổi công thức
+
+  echo "<div class='alert alert-info text-center'>
+          Tổng điểm trong tháng của bạn là <strong>$totalScore</strong> điểm,
+          sẽ được đổi sang điểm rèn luyện tương ứng là <strong>$convertedScore</strong> điểm.
+        </div>";
+
+  // Hiển thị các thông báo cá nhân
+  $stmt = $conn->prepare("SELECT message, created_at FROM notifications WHERE student_id = ? ORDER BY created_at DESC");
+  $stmt->bind_param("i", $student_id);
+  $stmt->execute();
+  $result = $stmt->get_result();
+
+  if ($result->num_rows > 0) {
+    echo '<ul class="list-group">';
+    while ($row = $result->fetch_assoc()) {
+      echo '<li class="list-group-item">';
+      echo '<div>' . htmlspecialchars($row['message']) . '</div>';
+      echo '<small class="text-muted">' . date('d/m/Y H:i', strtotime($row['created_at'])) . '</small>';
+      echo '</li>';
+    }
+    echo '</ul>';
+  } else {
+    echo '<p class="text-muted text-center">Bạn chưa có thông báo nào.</p>';
+  }
+} else {
+  echo '<p class="text-danger text-center">Vui lòng đăng nhập để xem thông báo.</p>';
+}
+?>
+
+        </div>
+      </div>
+    </div>
+  </div>
+sửa lại modal thông báo cho mình với, trong modal sẽ là khung thông báo có message chúc mừng và điểm rèn luyện tương ứng. bên dưới là danh sách top 5 sinh viên điểm cao nhất 

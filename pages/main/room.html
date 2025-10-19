@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Chủ - Quản Lý Ký Túc Xá</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <style>
+  </style>
+</head>
+
+<body>
+
+  <div class="d-flex">
+    <!-- Sidebar -->
+    <div data-include="../include/sidebar.html"></div>
+
+    <!-- Main content -->
+    <div class="flex-grow-1" style="margin-left: 220px;">
+      <!-- Navbar -->
+      <div data-include="../include/navbar.html"></div>
+
+      <!-- Container -->
+      <div class="container mt-4">
+        <div class="card shadow rounded-4 p-4 bg-light" style="border: 2px solid var(--text-color);">
+          <!-- Tiêu đề -->
+          <h3 class="mb-4 fw-bold text-center text-uppercase text-white py-2 rounded" style="background: var(--text-color);">Danh sách các phòng</h3>
+
+          <!-- Thanh tìm kiếm và bộ lọc -->
+          <div class="card p-3 mb-4 border-0 shadow-sm bg-white rounded-4">
+            <div class="row g-3 align-items-center">
+              <!-- Tìm kiếm -->
+              <div class="col-md-4">
+                <input type="text" class="form-control" placeholder="🔍 Tìm kiếm..." id="searchInput">
+              </div>
+
+              <!-- Lọc tầng -->
+              <div class="col-md-2">
+                <select class="form-select">
+                  <option selected disabled>Lọc tầng</option>
+                  <option>Tầng 1</option>
+                  <option>Tầng 2</option>
+                  <option>Tầng 3</option>
+                </select>
+              </div>
+
+              <!-- Lọc sức chứa -->
+              <div class="col-md-3">
+                <select class="form-select">
+                  <option selected disabled>Lọc sức chứa</option>
+                  <option>4 SV</option>
+                  <option>6 SV</option>
+                  <option>8 SV</option>
+                </select>
+              </div>
+
+              <!-- Lọc trạng thái -->
+              <div class="col-md-3">
+                <select class="form-select">
+                  <option selected disabled>Trạng thái</option>
+                  <option>Đang hoạt động</option>
+                  <option>Không hoạt động</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danh sách phòng -->
+          <div class="row g-4" id="roomList">
+            <div class="col-md-6 col-lg-4 col-xl-3">
+              <div class="card h-100 shadow-sm rounded-4 border-0">
+                <div class="card-body">
+                  <h5 class="card-title fw-bold text-primary">Phòng KTX 101</h5>
+                  <p class="mb-1 text-muted"><i class="bi bi-geo-alt-fill me-2"></i>Tầng 1, Khu A</p>
+                  <p class="mb-1 text-muted"><i class="bi bi-person-fill me-2"></i>Sức chứa: 6 SV</p>
+                  <p class="mb-1 text-muted"><i class="bi bi-people-fill me-2"></i>Đang ở: 4 SV</p>
+                  <p class="text-muted"><i class="bi bi-lightbulb me-2"></i>Máy lạnh, bàn học, wifi</p>
+                  <a href="#" class="btn btn-outline-primary btn-sm mt-2 w-100"><i class="bi bi-eye"></i> Xem chi
+                    tiết</a>
+                </div>
+              </div>
+            </div>
+            <!-- Copy thêm col tại đây cho nhiều phòng -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/include.js"></script>
+</body>
+
+</html>

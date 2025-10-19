@@ -1,0 +1,80 @@
+:root {
+    --primary-light: #ffe6ec;
+    --primary-dark: #ff8fb1;
+  }
+
+  body {
+    scroll-behavior: smooth;
+  }
+
+  .bg-gradient-pink {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: #d63384;
+  }
+
+  .navbar-nav .nav-link {
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    color: #d63384;
+  }
+
+  .navbar-nav .nav-link:hover {
+    color: #e83e8c;
+    /* Màu hồng đậm hơn */
+    background-color: var(--primary-light);
+  }
+
+  .feature-box:hover,
+  .room-card:hover,
+  .step-box:hover,
+  .review-box:hover,
+  .contact-box:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary-dark);
+  }
+
+  footer {
+    background-color: #d63384;
+    padding: 40px 0;
+  }
+
+  .btn-pink {
+    background-color: #f48fb1;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .btn-pink:hover {
+    background-color: #ec407a;
+    color: white;
+    box-shadow: 0 0 10px rgba(236, 64, 122, 0.5);
+  }
+
+  /* Giảm chiều cao ảnh slide */
+  .carousel-item img {
+    height: 600px;
+    object-fit: cover;
+  }
+
+  .carousel-caption {
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .contact-box i {
+    font-size: 1.5rem;
+    color: #d63384;
+    margin-right: 10px;
+  }

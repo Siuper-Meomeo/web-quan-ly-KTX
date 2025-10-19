@@ -1,0 +1,81 @@
+    .sidebar {
+    position: fixed;
+    /* Giữ sidebar cố định */
+    top: 0;
+    /* Căn trên cùng */
+    left: 0;
+    /* Căn trái */
+    width: 25%;
+    /* Đặt chiều rộng phù hợp */
+    height: 100vh;
+    /* Chiều cao toàn màn hình */
+    background-color: #f8bbd0;
+    padding-top: 30px;
+    color: #333;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.05);
+    border-right: 1px solid #eee;
+    z-index: 1000;
+    /* Đảm bảo sidebar nằm trên các phần tử khác */
+  }
+
+  .sidebar img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    /* avatar nổi bật hơn */
+  }
+
+  .sidebar .nav-link {
+    color: var(--primary-dark);
+    font-weight: 500;
+  }
+
+  .sidebar .nav-link.active {
+    font-weight: bold;
+    background-color: var(--primary-light);
+    border-radius: 8px;
+  }
+
+  .content {
+    margin-left: 25%;
+    /* Đẩy nội dung sang phải bằng chiều rộng của sidebar */
+    padding: 40px 30px;
+    background-color: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  }
+
+  .username {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-color);
+  }
+
+  .info-text {
+    font-size: 1rem;
+    color: #555;
+  }
+
+  .menu-box {
+    background-color: var(--primary-light);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    /* nhẹ nhàng thôi */
+    border-radius: 12px;
+  }
+
+  .menu-item {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+    background-color: #ff91b6;
+  }
+
+  .menu-item:hover {
+    background-color: #f8709d;
+    color: #880e4f;
+  }

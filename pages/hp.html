@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ký Túc Xá Sinh Viên</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-light: #ffe6ec;
+      --primary-dark: #ff8fb1;
+    }
+
+    body {
+      scroll-behavior: smooth;
+    }
+
+    .bg-gradient-pink {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #d63384;
+    }
+
+    .navbar-nav .nav-link {
+      transition: color 0.3s ease, border-bottom 0.3s ease;
+      color: #d63384;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #e83e8c;
+      /* Màu hồng đậm hơn */
+      background-color: var(--primary-light);
+    }
+
+    .feature-box:hover,
+    .room-card:hover,
+    .step-box:hover,
+    .review-box:hover,
+    .contact-box:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary-dark);
+    }
+
+    footer {
+      background-color: #d63384;
+      padding: 40px 0;
+    }
+
+    .btn-pink {
+      background-color: #f48fb1;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-pink:hover {
+      background-color: #ec407a;
+      color: white;
+      box-shadow: 0 0 10px rgba(236, 64, 122, 0.5);
+    }
+
+    /* Giảm chiều cao ảnh slide */
+    .carousel-item img {
+      height: 600px;
+      object-fit: cover;
+    }
+
+    .carousel-caption {
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .contact-box i {
+      font-size: 1.5rem;
+      color: #d63384;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target=".navbar" data-bs-offset="50">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center fw-bold" style="color: #d63384;" href="#">
+        <i class="bi bi-house-heart-fill fs-4 me-2"></i> Ký Túc Xá SV
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="#">Trang chủ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#benefits">Tiện ích</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#rooms">Phòng</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#guide">Đăng ký</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#video">Giới thiệu</a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="bi bi-bell-fill"></i></a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link"><i class="bi bi-person-circle"></i></a>
+          </li>
+        </ul>       
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carousel Banner -->
+  <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <img src="https://tuyensinh.uel.edu.vn/wp-content/uploads/2023/05/Anh-chup-Man-hinh-2023-05-18-luc-15.12.14.png"
+          class="d-block w-100" alt="Banner 1">
+        <div class="carousel-caption d-none d-md-block">
+          <h1 class="display-5 fw-bold">Không gian sống lý tưởng cho sinh viên</h1>
+          <p class="lead">An ninh 24/7, gần trường, wifi miễn phí và nhiều hơn thế.</p>
+          <a href="#dangky" class="btn btn-pink">Đăng ký ngay</a>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <img src="https://korea.net.vn/wp-content/uploads/2018/07/inha-m%C3%B9a-xu%C3%A2n.jpg" class="d-block w-100"
+          alt="Banner 2">
+        <div class="carousel-caption d-none d-md-block">
+          <h1 class="display-5 fw-bold">Không gian yên tĩnh, hiện đại</h1>
+          <p class="lead">Môi trường lý tưởng để học tập và sinh hoạt.</p>
+          <a href="#dangky" class="btn btn-pink">Đăng ký ngay</a>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <img src="https://cattour.vn/images/upload/images/HQ/Khu-cam-trai-han-quoc/khu-cam-trai-o-han-quoc-1-2.jpg"
+          class="d-block w-100" alt="Banner 3">
+        <div class="carousel-caption d-none d-md-block">
+          <h1 class="display-5 fw-bold">Đăng ký dễ dàng chỉ với 3 bước</h1>
+          <p class="lead">Tạo tài khoản → Chọn phòng → Chờ duyệt</p>
+          <a href="#dangky" class="btn btn-pink">Đăng ký ngay</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="2"></button>
+    </div>
+  </div>
+
+  <!-- Benefits -->
+  <section class="py-5 bg-light" id="benefits">
+    <div class="container">
+      <h2 class="section-title">Tiện ích</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded feature-box text-center h-100">
+            <i class="bi bi-shield-lock-fill fs-1 text-danger"></i>
+            <h5 class="mt-3">An ninh 24/7</h5>
+            <p>Hệ thống bảo vệ và camera hoạt động liên tục.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded feature-box text-center h-100">
+            <i class="bi bi-wifi fs-1 text-danger"></i>
+            <h5 class="mt-3">Wifi miễn phí</h5>
+            <p>Internet tốc độ cao, không giới hạn băng thông.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded feature-box text-center h-100">
+            <i class="bi bi-geo-alt fs-1 text-danger"></i>
+            <h5 class="mt-3">Gần trường</h5>
+            <p>Chỉ mất 5 phút đi bộ đến khu giảng đường.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Rooms -->
+  <section class="py-5" id="rooms">
+    <div class="container">
+      <h2 class="section-title">Phòng nổi bật</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card room-card h-100">
+            <img src="https://xuonggooccho.com/ckfinder/userfiles/files/Hinh-anh-phong-ngu-dep-1.jpg"
+              class="card-img-top" alt="Phòng">
+            <div class="card-body">
+              <h5 class="card-title">Phòng đơn</h5>
+              <p class="card-text">Giường, bàn học, máy lạnh, toilet riêng.</p>
+              <p class="fw-bold text-danger">1.500.000đ / tháng</p>
+              <a href="#" class="btn btn-outline-danger">Xem chi tiết</a>
+            </div>
+          </div>
+        </div>
+        <!-- Repeat card for 2 more rooms -->
+        <div class="col-md-4">
+          <div class="card room-card h-100">
+            <img src="https://noithatquyphuc.vn/wp-content/uploads/2024/06/phong-ngu-doi-cho-be-trai-va-be-gai-1.jpg"
+              class="card-img-top" alt="Phòng">
+            <div class="card-body">
+              <h5 class="card-title">Phòng đôi</h5>
+              <p class="card-text">Không gian rộng rãi, 2 giường, có tủ đồ.</p>
+              <p class="fw-bold text-danger">2.200.000đ / tháng</p>
+              <a href="#" class="btn btn-outline-danger">Xem chi tiết</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card room-card h-100">
+            <img
+              src="https://congluan-cdn.congluan.vn/files/content/2023/08/19/mo-hinh-ki-tuc-xa-tu-nhan-sleepbox-tron-goi-lien-tuc-%E2%80%98chay-phong%E2%80%99-tai-tphcm-151812881.jpg"
+              class="card-img-top" alt="Phòng">
+            <div class="card-body">
+              <h5 class="card-title">Phòng nhóm</h5>
+              <p class="card-text">Chứa tối đa 4 người, thích hợp sinh viên nhóm.</p>
+              <p class="fw-bold text-danger">3.000.000đ / tháng</p>
+              <a href="#" class="btn btn-outline-danger">Xem chi tiết</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Guide -->
+  <section class="py-5 bg-light" id="guide">
+    <div class="container">
+      <h2 class="section-title">Hướng dẫn đăng ký</h2>
+      <div class="row text-center g-4">
+        <div class="col-md-4">
+          <div class="bg-white p-4 rounded step-box h-100">
+            <i class="bi bi-person-plus fs-1 text-danger"></i>
+            <h5 class="mt-3">1. Tạo tài khoản</h5>
+            <p>Điền thông tin cá nhân nhanh chóng.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="bg-white p-4 rounded step-box h-100">
+            <i class="bi bi-door-open fs-1 text-danger"></i>
+            <h5 class="mt-3">2. Chọn phòng</h5>
+            <p>Lựa chọn phòng phù hợp với nhu cầu.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="bg-white p-4 rounded step-box h-100">
+            <i class="bi bi-check2-circle fs-1 text-danger"></i>
+            <h5 class="mt-3">3. Chờ duyệt</h5>
+            <p>Ban quản lý xác nhận trong vòng 24h.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Student Reviews -->
+  <section class="py-5" id="reviews">
+    <div class="container">
+      <h2 class="section-title">Phản hồi sinh viên</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="bg-light p-4 rounded review-box h-100">
+            <p>"Phòng sạch sẽ, an ninh tốt, gần trường rất tiện lợi!"</p>
+            <div class="d-flex align-items-center mt-3">
+              <img src="https://png.pngtree.com/png-clipart/20190904/original/pngtree-user-cartoon-avatar-pattern-flat-avatar-png-image_4492883.jpg" class="rounded-circle me-3" width="50"
+                height="50">
+              <strong>Nguyễn Thị A</strong>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="bg-light p-4 rounded review-box h-100">
+            <p>"Wifi mạnh, chỗ ở yên tĩnh, quản lý thân thiện."</p>
+            <div class="d-flex align-items-center mt-3">
+              <img src="https://png.pngtree.com/png-clipart/20190904/original/pngtree-user-cartoon-avatar-pattern-flat-avatar-png-image_4492883.jpg" class="rounded-circle me-3" width="50"
+                height="50">
+              <strong>Trần Văn B</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Section video -->
+<section class="py-5 bg-light" id="video">
+  <div class="container text-center">
+    <h2 class="section-title">Video giới thiệu về ký túc xá</h2>
+    <div class="ratio ratio-16x9 mx-auto rounded shadow" style="max-width: 720px; border: 3px solid var(--primary-dark);">
+      <iframe class="rounded" src="https://www.youtube.com/embed/Td4GbWGIzts"
+              title="Giới thiệu ký túc xá" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-pink text-white py-5 mt-5 shadow-sm">
+  <div class="container">
+    <div class="row text-center text-md-start">
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-3">Về Ký túc xá</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Giới thiệu</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Tuyển dụng</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-3">Hỗ trợ</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Câu hỏi thường gặp</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Hướng dẫn thanh toán</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-3">Chính sách</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Chính sách riêng tư</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Điều khoản sử dụng</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-3">Kết nối</h5>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-white text-decoration-none">Facebook</a></li>
+          <li><a href="#" class="text-white text-decoration-none">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <hr class="border-white-50 my-4">
+    <p class="text-center text-white-50 mb-0">&copy; 2025 Ký Túc Xá SV. All rights reserved.</p>
+  </div>
+</footer>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
